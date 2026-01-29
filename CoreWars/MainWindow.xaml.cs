@@ -46,8 +46,8 @@ public partial class MainWindow : Window {
         _mars = new Mars(MemorySize);
 
         // Create warriors based on selection
-        Warrior warrior1 = CreateWarriorFromSelection(Warrior1Combo.SelectedIndex);
-        Warrior warrior2 = CreateWarriorFromSelection(Warrior2Combo.SelectedIndex);
+        var warrior1 = CreateWarriorFromSelection(Warrior1Combo.SelectedIndex);
+        var warrior2 = CreateWarriorFromSelection(Warrior2Combo.SelectedIndex);
 
         // Load warriors at different positions
         var spacing = MemorySize / 2;

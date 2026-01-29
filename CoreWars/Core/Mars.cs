@@ -83,7 +83,7 @@ public class Mars {
     /// Execute a single instruction
     /// </summary>
     private int ExecuteInstruction(int pc, int warriorId) {
-        Instruction inst = _memory[Normalize(pc)];
+        var inst = _memory[Normalize(pc)];
         var aAddr = ResolveAddress(pc, inst.AMode, inst.AValue);
         var bAddr = ResolveAddress(pc, inst.BMode, inst.BValue);
 

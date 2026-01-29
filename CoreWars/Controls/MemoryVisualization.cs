@@ -81,7 +81,7 @@ public class MemoryVisualization : Canvas {
         }
 
         for (var i = 0; i < _mars.MemorySize; i++) {
-            Instruction inst = _mars.Memory[i];
+            var inst = _mars.Memory[i];
             _cells[i].Fill = GetColorForInstruction(inst);
         }
     }
@@ -108,7 +108,7 @@ public class MemoryVisualization : Canvas {
         }
 
         // Different colors for different warriors
-        Color baseColor = inst.Owner switch
+        var baseColor = inst.Owner switch
         {
             0 => Colors.Red,
             1 => Colors.Blue,
