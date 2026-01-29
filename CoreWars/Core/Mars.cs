@@ -76,7 +76,7 @@ public class Mars {
             }
         }
 
-        return GetAliveWarriorCount() > 1;
+        return GetAliveWarriorCount() > 0;
     }
 
     /// <summary>
