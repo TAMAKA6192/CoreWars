@@ -4,6 +4,7 @@ using System.Windows;
 using System.Windows.Threading;
 
 using CoreWars.Core;
+using CoreWars.Resources;
 
 public partial class MainWindow : Window {
     private Mars? _mars;
@@ -13,8 +14,41 @@ public partial class MainWindow : Window {
 
     public MainWindow() {
         InitializeComponent();
+        InitializeLocalization();
         InitializeTimer();
         SpeedSlider.ValueChanged += SpeedSlider_ValueChanged;
+    }
+
+    private void InitializeLocalization() {
+        Title = LocalizedStrings.WindowTitle;
+        StartButton.Content = LocalizedStrings.StartBattle;
+        StopButton.Content = LocalizedStrings.Stop;
+        ResetButton.Content = LocalizedStrings.Reset;
+        SpeedLabelText.Content = LocalizedStrings.Speed;
+        BattleStatusText.Text = LocalizedStrings.BattleStatus;
+        CycleLabel.Text = LocalizedStrings.Cycle;
+        AliveCountLabel.Text = LocalizedStrings.WarriorsAlive;
+        WarriorsText.Text = LocalizedStrings.Warriors;
+        Warrior1Text.Text = LocalizedStrings.Warrior1;
+        Warrior2Text.Text = LocalizedStrings.Warrior2;
+        Warrior1Status.Text = LocalizedStrings.StatusReady;
+        Warrior2Status.Text = LocalizedStrings.StatusReady;
+        LegendText.Text = LocalizedStrings.MemoryColorLegend;
+        EmptyText.Text = LocalizedStrings.Empty;
+        Warrior1LegendText.Text = LocalizedStrings.Warrior1;
+        Warrior2LegendText.Text = LocalizedStrings.Warrior2;
+        StatusText.Text = LocalizedStrings.ReadyMessage;
+        
+        // Update ComboBox items
+        ((System.Windows.Controls.ComboBoxItem)Warrior1Combo.Items[0]).Content = LocalizedStrings.DwarfBomber;
+        ((System.Windows.Controls.ComboBoxItem)Warrior1Combo.Items[1]).Content = LocalizedStrings.ImpRunner;
+        ((System.Windows.Controls.ComboBoxItem)Warrior1Combo.Items[2]).Content = LocalizedStrings.MouseScanner;
+        ((System.Windows.Controls.ComboBoxItem)Warrior1Combo.Items[3]).Content = LocalizedStrings.GeminiReplicator;
+        
+        ((System.Windows.Controls.ComboBoxItem)Warrior2Combo.Items[0]).Content = LocalizedStrings.DwarfBomber;
+        ((System.Windows.Controls.ComboBoxItem)Warrior2Combo.Items[1]).Content = LocalizedStrings.ImpRunner;
+        ((System.Windows.Controls.ComboBoxItem)Warrior2Combo.Items[2]).Content = LocalizedStrings.MouseScanner;
+        ((System.Windows.Controls.ComboBoxItem)Warrior2Combo.Items[3]).Content = LocalizedStrings.GeminiReplicator;
     }
 
     private void InitializeTimer() {
@@ -27,7 +61,7 @@ public partial class MainWindow : Window {
         if (_timer != null) {
             var cyclesPerSecond = (int)SpeedSlider.Value;
             _timer.Interval = TimeSpan.FromMilliseconds(1000.0 / cyclesPerSecond);
-            SpeedLabel.Content = $"{cyclesPerSecond} cycles/sec";
+            SpeedLabel.Content = LocalizedStrings.CyclesPerSec(cyclesPerSecond);
         }
     }
 
@@ -79,9 +113,9 @@ public partial class MainWindow : Window {
         StopButton.IsEnabled = true;
         Warrior1Combo.IsEnabled = false;
         Warrior2Combo.IsEnabled = false;
-
-        StatusText.Text = "Battle in progress...";
-
+        
+        StatusText.Text = LocalizedStrings.BattleInProgress;
+        
         _timer?.Start();
     }
 
@@ -93,8 +127,8 @@ public partial class MainWindow : Window {
 
         StartButton.IsEnabled = true;
         StopButton.IsEnabled = false;
-
-        StatusText.Text = "Battle stopped";
+        
+        StatusText.Text = LocalizedStrings.BattleStopped;
     }
 
     private void ResetButton_Click(object sender, RoutedEventArgs e) {
@@ -105,13 +139,13 @@ public partial class MainWindow : Window {
 
         CycleText.Text = "0";
         AliveCountText.Text = "0";
-        Warrior1Status.Text = "Status: Ready";
-        Warrior2Status.Text = "Status: Ready";
-
+        Warrior1Status.Text = LocalizedStrings.StatusReady;
+        Warrior2Status.Text = LocalizedStrings.StatusReady;
+        
         Warrior1Combo.IsEnabled = true;
         Warrior2Combo.IsEnabled = true;
-
-        StatusText.Text = "Ready - Select warriors and click Start Battle";
+        
+        StatusText.Text = LocalizedStrings.ReadyMessage;
     }
 
     private void Timer_Tick(object? sender, EventArgs e) {
@@ -133,9 +167,9 @@ public partial class MainWindow : Window {
 
     private void Mars_WarriorDied(object? sender, WarriorDeathEventArgs e) => Dispatcher.Invoke(() => {
         if (e.WarriorId == 0) {
-            Warrior1Status.Text = "Status: DEFEATED";
+            Warrior1Status.Text = LocalizedStrings.StatusDefeated;
         } else if (e.WarriorId == 1) {
-            Warrior2Status.Text = "Status: DEFEATED";
+            Warrior2Status.Text = LocalizedStrings.StatusDefeated;
         }
     });
 
@@ -150,11 +184,11 @@ public partial class MainWindow : Window {
         var aliveWarriors = _mars.GetAliveWarriors();
 
         if (aliveWarriors.Contains(0)) {
-            Warrior1Status.Text = "Status: Fighting";
+            Warrior1Status.Text = LocalizedStrings.StatusFighting;
         }
 
         if (aliveWarriors.Contains(1)) {
-            Warrior2Status.Text = "Status: Fighting";
+            Warrior2Status.Text = LocalizedStrings.StatusFighting;
         }
     }
 
@@ -169,15 +203,15 @@ public partial class MainWindow : Window {
 
         if (aliveWarriors.Count == 1) {
             var winner = aliveWarriors[0];
-            StatusText.Text = $"Battle ended - Warrior {winner + 1} wins after {_mars.CurrentCycle} cycles!";
+            StatusText.Text = LocalizedStrings.BattleEndedWinner(winner + 1, _mars.CurrentCycle);
 
             if (winner == 0) {
-                Warrior1Status.Text = "Status: WINNER!";
+                Warrior1Status.Text = LocalizedStrings.StatusWinner;
             } else {
-                Warrior2Status.Text = "Status: WINNER!";
+                Warrior2Status.Text = LocalizedStrings.StatusWinner;
             }
         } else {
-            StatusText.Text = $"Battle ended in a draw after {_mars.CurrentCycle} cycles";
+            StatusText.Text = LocalizedStrings.BattleEndedDraw(_mars.CurrentCycle);
         }
     }
 }

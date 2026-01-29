@@ -1,0 +1,156 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  
+  <!-- Window Title -->
+  <data name="WindowTitle" xml:space="preserve">
+    <value>コアウォー - MARS シミュレーター</value>
+  </data>
+  
+  <!-- Buttons -->
+  <data name="StartBattle" xml:space="preserve">
+    <value>バトル開始</value>
+  </data>
+  <data name="Stop" xml:space="preserve">
+    <value>停止</value>
+  </data>
+  <data name="Reset" xml:space="preserve">
+    <value>リセット</value>
+  </data>
+  <data name="Speed" xml:space="preserve">
+    <value>速度:</value>
+  </data>
+  <data name="CyclesPerSec" xml:space="preserve">
+    <value>{0} サイクル/秒</value>
+  </data>
+  
+  <!-- Battle Status -->
+  <data name="BattleStatus" xml:space="preserve">
+    <value>バトル状態</value>
+  </data>
+  <data name="Cycle" xml:space="preserve">
+    <value>サイクル: </value>
+  </data>
+  <data name="WarriorsAlive" xml:space="preserve">
+    <value>生存戦士数: </value>
+  </data>
+  
+  <!-- Warriors -->
+  <data name="Warriors" xml:space="preserve">
+    <value>戦士</value>
+  </data>
+  <data name="Warrior1" xml:space="preserve">
+    <value>戦士 1</value>
+  </data>
+  <data name="Warrior2" xml:space="preserve">
+    <value>戦士 2</value>
+  </data>
+  <data name="StatusReady" xml:space="preserve">
+    <value>状態: 準備完了</value>
+  </data>
+  <data name="StatusFighting" xml:space="preserve">
+    <value>状態: 戦闘中</value>
+  </data>
+  <data name="StatusDefeated" xml:space="preserve">
+    <value>状態: 敗北</value>
+  </data>
+  <data name="StatusWinner" xml:space="preserve">
+    <value>状態: 勝利！</value>
+  </data>
+  
+  <!-- Warrior Types -->
+  <data name="DwarfBomber" xml:space="preserve">
+    <value>ドワーフ (爆撃型)</value>
+  </data>
+  <data name="ImpRunner" xml:space="preserve">
+    <value>インプ (走行型)</value>
+  </data>
+  <data name="MouseScanner" xml:space="preserve">
+    <value>マウス (スキャナー型)</value>
+  </data>
+  <data name="GeminiReplicator" xml:space="preserve">
+    <value>ジェミニ (複製型)</value>
+  </data>
+  
+  <!-- Legend -->
+  <data name="MemoryColorLegend" xml:space="preserve">
+    <value>メモリ色凡例</value>
+  </data>
+  <data name="Empty" xml:space="preserve">
+    <value>空き</value>
+  </data>
+  
+  <!-- Status Messages -->
+  <data name="ReadyMessage" xml:space="preserve">
+    <value>準備完了 - 戦士を選択してバトル開始をクリック</value>
+  </data>
+  <data name="BattleInProgress" xml:space="preserve">
+    <value>バトル進行中...</value>
+  </data>
+  <data name="BattleStopped" xml:space="preserve">
+    <value>バトル停止</value>
+  </data>
+  <data name="BattleEndedWinner" xml:space="preserve">
+    <value>バトル終了 - 戦士 {0} が {1} サイクル後に勝利！</value>
+  </data>
+  <data name="BattleEndedDraw" xml:space="preserve">
+    <value>バトルは {0} サイクル後に引き分けで終了</value>
+  </data>
+</root>

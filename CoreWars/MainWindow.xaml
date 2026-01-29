@@ -24,7 +24,7 @@
             <Button x:Name="ResetButton" Content="Reset" Width="80" Margin="5" Click="ResetButton_Click"
                     Background="#555555" Foreground="White" Padding="5" BorderThickness="0"/>
             <Separator Width="2" Background="#3F3F46" Margin="10,0"/>
-            <Label Content="Speed:" Foreground="White" VerticalAlignment="Center"/>
+            <Label x:Name="SpeedLabelText" Content="Speed:" Foreground="White" VerticalAlignment="Center"/>
             <Slider x:Name="SpeedSlider" Width="150" Minimum="1" Maximum="100" Value="10" 
                     VerticalAlignment="Center" Margin="5"/>
             <Label x:Name="SpeedLabel" Content="10 cycles/sec" Foreground="White" VerticalAlignment="Center" Width="100"/>
@@ -56,13 +56,13 @@
                 <!-- Cycle Info -->
                 <Border Grid.Row="0" Background="#252526" BorderBrush="#3F3F46" BorderThickness="1" Padding="10" Margin="0,0,0,10">
                     <StackPanel>
-                        <TextBlock Text="Battle Status" FontSize="16" FontWeight="Bold" Foreground="White" Margin="0,0,0,10"/>
+                        <TextBlock x:Name="BattleStatusText" Text="Battle Status" FontSize="16" FontWeight="Bold" Foreground="White" Margin="0,0,0,10"/>
                         <StackPanel Orientation="Horizontal" Margin="0,5">
-                            <TextBlock Text="Cycle: " Foreground="#B0B0B0"/>
+                            <TextBlock x:Name="CycleLabel" Text="Cycle: " Foreground="#B0B0B0"/>
                             <TextBlock x:Name="CycleText" Text="0" Foreground="White" FontWeight="Bold"/>
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="0,5">
-                            <TextBlock Text="Warriors Alive: " Foreground="#B0B0B0"/>
+                            <TextBlock x:Name="AliveCountLabel" Text="Warriors Alive: " Foreground="#B0B0B0"/>
                             <TextBlock x:Name="AliveCountText" Text="0" Foreground="White" FontWeight="Bold"/>
                         </StackPanel>
                     </StackPanel>
@@ -72,13 +72,13 @@
                 <Border Grid.Row="1" Background="#252526" BorderBrush="#3F3F46" BorderThickness="1" Padding="10">
                     <ScrollViewer VerticalScrollBarVisibility="Auto">
                         <StackPanel x:Name="WarriorPanel">
-                            <TextBlock Text="Warriors" FontSize="16" FontWeight="Bold" Foreground="White" Margin="0,0,0,10"/>
+                            <TextBlock x:Name="WarriorsText" Text="Warriors" FontSize="16" FontWeight="Bold" Foreground="White" Margin="0,0,0,10"/>
                             
                             <Border Background="#1E1E1E" BorderBrush="#007ACC" BorderThickness="2" Padding="10" Margin="0,5">
                                 <StackPanel>
                                     <StackPanel Orientation="Horizontal">
                                         <Ellipse Width="12" Height="12" Fill="Red" Margin="0,0,5,0"/>
-                                        <TextBlock Text="Warrior 1" FontWeight="Bold" Foreground="White"/>
+                                        <TextBlock x:Name="Warrior1Text" Text="Warrior 1" FontWeight="Bold" Foreground="White"/>
                                     </StackPanel>
                                     <TextBlock x:Name="Warrior1Status" Text="Status: Ready" Foreground="#B0B0B0" Margin="17,5,0,0"/>
                                     <ComboBox x:Name="Warrior1Combo" Margin="17,5,0,0" SelectedIndex="0">
@@ -94,7 +94,7 @@
                                 <StackPanel>
                                     <StackPanel Orientation="Horizontal">
                                         <Ellipse Width="12" Height="12" Fill="Blue" Margin="0,0,5,0"/>
-                                        <TextBlock Text="Warrior 2" FontWeight="Bold" Foreground="White"/>
+                                        <TextBlock x:Name="Warrior2Text" Text="Warrior 2" FontWeight="Bold" Foreground="White"/>
                                     </StackPanel>
                                     <TextBlock x:Name="Warrior2Status" Text="Status: Ready" Foreground="#B0B0B0" Margin="17,5,0,0"/>
                                     <ComboBox x:Name="Warrior2Combo" Margin="17,5,0,0" SelectedIndex="1">
@@ -112,18 +112,18 @@
                 <!-- Legend -->
                 <Border Grid.Row="2" Background="#252526" BorderBrush="#3F3F46" BorderThickness="1" Padding="10" Margin="0,10,0,0">
                     <StackPanel>
-                        <TextBlock Text="Memory Color Legend" FontSize="14" FontWeight="Bold" Foreground="White" Margin="0,0,0,10"/>
+                        <TextBlock x:Name="LegendText" Text="Memory Color Legend" FontSize="14" FontWeight="Bold" Foreground="White" Margin="0,0,0,10"/>
                         <StackPanel Orientation="Horizontal" Margin="0,3">
                             <Rectangle Width="20" Height="15" Fill="Black" Margin="0,0,10,0"/>
-                            <TextBlock Text="Empty" Foreground="#B0B0B0"/>
+                            <TextBlock x:Name="EmptyText" Text="Empty" Foreground="#B0B0B0"/>
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="0,3">
                             <Rectangle Width="20" Height="15" Fill="Red" Margin="0,0,10,0"/>
-                            <TextBlock Text="Warrior 1" Foreground="#B0B0B0"/>
+                            <TextBlock x:Name="Warrior1LegendText" Text="Warrior 1" Foreground="#B0B0B0"/>
                         </StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="0,3">
                             <Rectangle Width="20" Height="15" Fill="Blue" Margin="0,0,10,0"/>
-                            <TextBlock Text="Warrior 2" Foreground="#B0B0B0"/>
+                            <TextBlock x:Name="Warrior2LegendText" Text="Warrior 2" Foreground="#B0B0B0"/>
                         </StackPanel>
                     </StackPanel>
                 </Border>
