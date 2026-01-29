@@ -1,18 +1,16 @@
-﻿using CoreWars.Models;
+﻿namespace CoreWars.Core;
 
-namespace CoreWars.Core;
+using CoreWars.Models;
 
 /// <summary>
 /// Represents a warrior program in Core War
 /// </summary>
-public class Warrior
-{
+public class Warrior {
     public string Name { get; set; }
     public string Author { get; set; }
     public List<Instruction> Program { get; set; }
 
-    public Warrior(string name, string author = "Unknown")
-    {
+    public Warrior(string name, string author = "Unknown") {
         Name = name;
         Author = author;
         Program = [];
@@ -21,18 +19,14 @@ public class Warrior
     /// <summary>
     /// Add an instruction to the warrior's program
     /// </summary>
-    public void AddInstruction(Instruction instruction)
-    {
-        Program.Add(instruction);
-    }
+    public void AddInstruction(Instruction instruction) => Program.Add(instruction);
 
     /// <summary>
     /// Create a simple Dwarf warrior - classic bomber
     /// </summary>
-    public static Warrior CreateDwarf()
-    {
+    public static Warrior CreateDwarf() {
         var dwarf = new Warrior("Dwarf", "A. K. Dewdney");
-        
+
         // DAT #0, #0 (bomb)
         dwarf.AddInstruction(new Instruction(OpCode.DAT, AddressingMode.Immediate, 0, AddressingMode.Immediate, 0));
         // ADD #5, $3
@@ -50,10 +44,9 @@ public class Warrior
     /// <summary>
     /// Create a simple Imp warrior - moves through memory
     /// </summary>
-    public static Warrior CreateImp()
-    {
+    public static Warrior CreateImp() {
         var imp = new Warrior("Imp", "A. K. Dewdney");
-        
+
         // MOV $0, $1
         imp.AddInstruction(new Instruction(OpCode.MOV, AddressingMode.Direct, 0, AddressingMode.Direct, 1));
 
@@ -63,10 +56,9 @@ public class Warrior
     /// <summary>
     /// Create a Mouse warrior - scanner and bomber
     /// </summary>
-    public static Warrior CreateMouse()
-    {
+    public static Warrior CreateMouse() {
         var mouse = new Warrior("Mouse", "Classic");
-        
+
         // JMP $2
         mouse.AddInstruction(new Instruction(OpCode.JMP, AddressingMode.Direct, 2, AddressingMode.Direct, 0));
         // DAT #0, #0 (bomb)
@@ -86,10 +78,9 @@ public class Warrior
     /// <summary>
     /// Create a Gemini warrior - self-replicating
     /// </summary>
-    public static Warrior CreateGemini()
-    {
+    public static Warrior CreateGemini() {
         var gemini = new Warrior("Gemini", "Classic");
-        
+
         // MOV $0, $1
         gemini.AddInstruction(new Instruction(OpCode.MOV, AddressingMode.Direct, 0, AddressingMode.Direct, 1));
         // SPL $1

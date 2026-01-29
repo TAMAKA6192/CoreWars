@@ -1,19 +1,14 @@
-﻿using System.Windows;
+﻿namespace CoreWars;
 
-namespace CoreWars;
+using System.Windows;
 
-public class App : Application
-{
+public class App : Application {
     [STAThread]
-    public static void Main(string[] args)
-    {
+    public static void Main(string[] args) {
         var app = new App();
         app.InitializeComponent();
-        app.Run();
+        _ = app.Run();
     }
 
-    public void InitializeComponent()
-    {
-        StartupUri = new Uri("MainWindow.xaml", UriKind.Relative);
-    }
+    public void InitializeComponent() => StartupUri = new Uri("MainWindow.xaml", UriKind.Relative);
 }

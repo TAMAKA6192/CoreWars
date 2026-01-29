@@ -3,8 +3,7 @@
 /// <summary>
 /// Represents a Redcode instruction opcode
 /// </summary>
-public enum OpCode
-{
+public enum OpCode {
     DAT,  // Data (kills the process)
     MOV,  // Move
     ADD,  // Add
@@ -25,8 +24,7 @@ public enum OpCode
 /// <summary>
 /// Represents addressing mode for Redcode
 /// </summary>
-public enum AddressingMode
-{
+public enum AddressingMode {
     Immediate,    // #  - The number itself
     Direct,       // $  - Direct address
     Indirect,     // @  - Indirect address
@@ -36,8 +34,7 @@ public enum AddressingMode
 /// <summary>
 /// Represents a single Redcode instruction
 /// </summary>
-public class Instruction
-{
+public class Instruction {
     public OpCode OpCode { get; set; }
     public AddressingMode AMode { get; set; }
     public int AValue { get; set; }
@@ -45,8 +42,7 @@ public class Instruction
     public int BValue { get; set; }
     public int Owner { get; set; } // Which warrior owns this instruction
 
-    public Instruction()
-    {
+    public Instruction() {
         OpCode = OpCode.DAT;
         AMode = AddressingMode.Direct;
         AValue = 0;
@@ -55,8 +51,7 @@ public class Instruction
         Owner = -1;
     }
 
-    public Instruction(OpCode opCode, AddressingMode aMode, int aValue, AddressingMode bMode, int bValue)
-    {
+    public Instruction(OpCode opCode, AddressingMode aMode, int aValue, AddressingMode bMode, int bValue) {
         OpCode = opCode;
         AMode = aMode;
         AValue = aValue;
@@ -65,22 +60,17 @@ public class Instruction
         Owner = -1;
     }
 
-    public Instruction Clone()
-    {
-        return new Instruction
-        {
-            OpCode = OpCode,
-            AMode = AMode,
-            AValue = AValue,
-            BMode = BMode,
-            BValue = BValue,
-            Owner = Owner
-        };
-    }
+    public Instruction Clone() => new() {
+        OpCode = OpCode,
+        AMode = AMode,
+        AValue = AValue,
+        BMode = BMode,
+        BValue = BValue,
+        Owner = Owner
+    };
 
-    public override string ToString()
-    {
-        string aPrefix = AMode switch
+    public override string ToString() {
+        var aPrefix = AMode switch
         {
             AddressingMode.Immediate => "#",
             AddressingMode.Direct => "$",
@@ -89,7 +79,7 @@ public class Instruction
             _ => ""
         };
 
-        string bPrefix = BMode switch
+        var bPrefix = BMode switch
         {
             AddressingMode.Immediate => "#",
             AddressingMode.Direct => "$",
