@@ -1,10 +1,2 @@
-﻿namespace CoreWars
-{
-    internal class Program
-    {
-        static void Main(string[] args)
-        {
-            Console.WriteLine("Hello, World!");
-        }
-    }
-}
+﻿// Entry point moved to App.cs for WPF application
+
